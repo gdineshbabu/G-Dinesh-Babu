@@ -4,56 +4,79 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Github, Linkedin, Phone, ExternalLink, 
-  Code2, Smartphone, Globe, Database, Cpu, 
-  Briefcase, GraduationCap, Send, MapPin, CheckCircle2,
-  ChevronLeft, ChevronRight
+  Globe, Database, Cpu, 
+  Briefcase, GraduationCap, MapPin,
+  ChevronLeft, ChevronRight, Cloud, Layers, Wrench, Brain
 } from 'lucide-react';
 
 // --- DATA ---
 const PROJECTS = [
   {
     title: "Skin Laundry",
-    tech: ["Next.js", "TypeScript", "Zenoti API", "Builder.io"],
-    desc: "Built a responsive e-commerce and booking platform, integrating Zenoti API for appointments and Builder.io for dynamic content management. Delivered a seamless user experience with fast, intuitive design.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Zenoti API", "Builder.io", "VWO", "PostgreSQL"],
+    desc: "Built a scalable Next.js e-commerce and booking platform with dynamic content and appointment booking. Integrated Zenoti API for bookings and Builder.io for CMS, delivering server-side rendering, API integration, and a seamless user experience.",
     image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=1200",
     link: "#"
   },
   {
-    title: "Code Yaan.com",
-    tech: ["Next.js", "Firebase", "AWS", "AI LLM"],
-    desc: "Designed a customizable, shareable website-building app using Next.js and Firebase for real-time data handling. Empowered users to create and manage dynamic data effortlessly.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
+    title: "Riya",
+    tech: ["Python", "Django", "Twilio", "ChatGPT API"],
+    desc: "Developed backend services for an AI-powered job-seeking chatbot and voice assistant. Integrated ChatGPT API and Twilio for WhatsApp and voice interactions, designing APIs to support conversational workflows.",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1200",
     link: "#"
   },
   {
     title: "LiftoffHub Internal Portal",
-    tech: ["Next.js", "React Native", "Tailwind CSS"],
-    desc: "Created a web and mobile portal to manage employee data, ensuring a consistent and accessible experience across devices. Built with Next.js and React Native for seamless cross-device use.",
+    tech: ["Next.js", "React Native", "TypeScript", "Tailwind CSS"],
+    desc: "Developed a responsive employee management portal for web and mobile. Built reusable components, managed employee workflows, and delivered a seamless cross-platform experience.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200",
     link: "#"
   },
   {
-    title: "QuickForm.io",
-    tech: ["Next.js", "TypeScript", "Firebase"],
-    desc: "Designed a customizable, shareable form-building app using Next.js and Firebase for real-time data handling. Empowered users to create and manage dynamic forms effortlessly.",
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=1200",
+    title: "Blogers.io",
+    tech: ["Next.js", "Firebase", "AWS S3"],
+    desc: "Developing a no-code platform for creating websites, blogs, and portfolios. Building drag-and-drop components with a scalable backend architecture for effortless content creation.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
     link: "#"
   }
 ];
 
-const SKILL_CARDS = [
-  { name: "Next.js", exp: "2 Years", icon: <Globe size={20}/> },
-  { name: "React Native", exp: "2 Years", icon: <Smartphone size={20}/> },
-  { name: "React Js", exp: "2 Years", icon: <Globe size={20}/> },
-  { name: "Python", exp: "1 Year", icon: <Database size={20}/> },
-  { name: "JavaScript", exp: "2 Years", icon: <CheckCircle2 size={20}/> },
-  { name: "TypeScript", exp: "2 Years", icon: <Code2 size={20}/> },
-  { name: "HTML5", exp: "3 Years", icon: <Globe size={20}/> },
-  { name: "CSS3", exp: "3 Years", icon: <Globe size={20}/> },
-  { name: "Tailwind CSS", exp: "2 Years", icon: <CheckCircle2 size={20}/> },
-  { name: "SQL", exp: "1 Year", icon: <Database size={20}/> },
-  { name: "AWS", exp: "1 Year", icon: <Cpu size={20}/> },
-  { name: "Java", exp: "1 Year", icon: <Code2 size={20}/> },
+const SKILL_CATEGORIES = [
+  {
+    title: "Frontend",
+    icon: <Globe size={20} />,
+    skills: ["React.js", "Next.js (SSR/CSR)", "React Native", "HTML5", "CSS3", "Tailwind CSS", "JavaScript", "TypeScript"],
+  },
+  {
+    title: "Backend",
+    icon: <Cpu size={20} />,
+    skills: ["Node.js", "NestJS", "Python", "Django", "REST APIs", "JWT Authentication", "Authorization"],
+  },
+  {
+    title: "Database",
+    icon: <Database size={20} />,
+    skills: ["PostgreSQL", "Firebase", "SQL"],
+  },
+  {
+    title: "State Management",
+    icon: <Layers size={20} />,
+    skills: ["Redux", "Zustand", "React Query", "TanStack Query", "Redis"],
+  },
+  {
+    title: "Cloud & Deployment",
+    icon: <Cloud size={20} />,
+    skills: ["AWS", "Vercel", "AWS Elastic Beanstalk", "AWS S3"],
+  },
+  {
+    title: "Tools & Integrations",
+    icon: <Wrench size={20} />,
+    skills: ["Builder.io", "Zenoti", "VWO", "Segment", "Hotjar", "Perfect Corp", "Twilio", "Git"],
+  },
+  {
+    title: "Core Concepts",
+    icon: <Brain size={20} />,
+    skills: ["System Design", "Data Structures & Algorithms"],
+  },
 ];
 
 // --- COMPONENTS ---
@@ -66,7 +89,7 @@ const Hero = () => (
         animate={{ opacity: 1, x: 0 }}
         className="inline-block mb-6 px-4 py-1 border border-blue-500/30 rounded-full bg-blue-500/10 text-blue-400 text-sm font-medium"
       >
-        Frontend Developer @ LiftOff
+        FullStack Developer @ LiftOffllc
       </motion.div>
       <motion.h1 
         initial={{ opacity: 0, y: 20 }}
@@ -76,10 +99,12 @@ const Hero = () => (
         G DINESH <span className="text-blue-500">BABU</span>
       </motion.h1>
       <p className="max-w-xl text-zinc-400 text-lg leading-relaxed mb-8">
-        Building responsive and scalable web and mobile applications with 2 years of hands-on experience in **ReactJS, React Native, and Next.js**.
+        Full-Stack Developer with <span className="text-zinc-200 font-medium">2+ years of experience</span> building scalable, production-ready web and mobile applications using{" "}
+        <span className="text-zinc-200 font-medium">React.js, Next.js, React Native, Node.js, NestJS, TypeScript, and Python</span>.
+        Skilled in REST APIs, third-party integrations, performance optimization, and deploying on AWS and Vercel.
       </p>
       <div className="flex gap-4 justify-center md:justify-start">
-        <a href="mailto:gdineshbabu607@gmail.com" className="px-8 py-3 bg-blue-600 rounded-full font-bold hover:bg-blue-700 transition-all cursor-pointer">Hire Me</a>
+        <a href="mailto:gdineshbabu01@gmail.com" className="px-8 py-3 bg-blue-600 rounded-full font-bold hover:bg-blue-700 transition-all cursor-pointer">Hire Me</a>
         <a href="#projects" className="px-8 py-3 border border-zinc-700 rounded-full font-bold hover:bg-zinc-800 transition-all cursor-pointer">View Work</a>
       </div>
     </div>
@@ -111,12 +136,17 @@ const Experience = () => (
         <div className="border-l-2 border-zinc-800 pl-8 space-y-12">
           <div className="relative">
             <div className="absolute -left-[41px] top-1 w-5 h-5 bg-blue-500 rounded-full border-4 border-zinc-950 shadow-[0_0_15px_rgba(59,130,246,0.5)]" />
-            <h4 className="text-xl font-bold uppercase tracking-tight text-white">Frontend Developer</h4>
-            <p className="text-blue-500 font-bold text-sm mb-4">LiftOff • 10/06/2024 - Present</p>
+            <h4 className="text-xl font-bold uppercase tracking-tight text-white">Software Developer</h4>
+            <p className="text-blue-500 font-bold text-sm mb-4">LiftOffllc • Jun 2024 - Present</p>
             <ul className="text-zinc-400 text-sm space-y-3 list-disc ml-4">
-              <li>Designed and developed scalable web and mobile applications using ReactJS, NextJS, and React Native.</li>
-              <li>Integrated third-party services like Zenoti for bookings and Builder.io for CMS.</li>
-              <li>Collaborated closely with backend developers and designers for efficient feature implementation.</li>
+              <li>Developed 6+ production web and mobile applications using React.js, Next.js, React Native, NestJS, Node.js, and Python.</li>
+              <li>Built and maintained RESTful APIs serving multiple frontend applications.</li>
+              <li>Refactored and optimized the codebase for 3 production projects, improving maintainability, readability, reusability, and performance.</li>
+              <li>Improved application performance by optimizing rendering, API calls, and frontend architecture.</li>
+              <li>Integrated third-party services including Zenoti, Builder.io, VWO, Segment, Hotjar, and Perfect Corp.</li>
+              <li>Implemented Redis for caching, session management, rate limiting, and temporary data storage.</li>
+              <li>Deployed and managed applications using Vercel and AWS Elastic Beanstalk.</li>
+              <li>Collaborated directly with US-based clients to understand requirements and deliver features within Agile sprints.</li>
             </ul>
           </div>
         </div>
@@ -129,12 +159,12 @@ const Experience = () => (
           <div>
             <h4 className="font-bold text-white text-lg">Bachelor Of Technology (B.Tech)</h4>
             <p className="text-zinc-500 text-sm italic">Mother Theresa Institute of Engineering and Technology</p>
-            <p className="text-blue-500 font-bold mt-1">CSE - 79% (2020 - 2024)</p>
+            <p className="text-blue-500 font-bold mt-1">CSE - 78.4% (2020 - 2024)</p>
           </div>
           <div>
             <h4 className="font-bold text-white text-lg">Intermediate (MPC)</h4>
             <p className="text-zinc-500 text-sm italic">Mother Theresa Junior College</p>
-            <p className="text-blue-500 font-bold mt-1">9.2 CGPA (2018 - 2020)</p>
+            <p className="text-blue-500 font-bold mt-1">84.6% (2018 - 2020)</p>
           </div>
         </div>
       </div>
@@ -144,17 +174,31 @@ const Experience = () => (
 
 const Skills = () => (
   <section className="py-24 border-t border-zinc-900">
-    <h2 className="text-3xl font-bold mb-12 text-center text-white tracking-tight">Technical Stack</h2>
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-      {SKILL_CARDS.map((skill, i) => (
+    <h2 className="text-3xl font-bold mb-4 text-center text-white tracking-tight">Technical Stack</h2>
+    <p className="text-zinc-500 text-center mb-12 max-w-2xl mx-auto">
+      Languages, frameworks, databases, cloud platforms, and integrations I work with daily.
+    </p>
+    <div className="grid md:grid-cols-2 gap-6">
+      {SKILL_CATEGORIES.map((category, i) => (
         <motion.div
           key={i}
-          whileHover={{ scale: 1.05, backgroundColor: "rgba(39, 39, 42, 0.8)" }}
-          className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl text-center flex flex-col items-center gap-3 transition-colors cursor-pointer group"
+          whileHover={{ backgroundColor: "rgba(39, 39, 42, 0.6)" }}
+          className="p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl transition-colors"
         >
-          <div className="text-zinc-500 group-hover:text-blue-500 transition-colors">{skill.icon}</div>
-          <div className="font-bold text-white">{skill.name}</div>
-          <div className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">{skill.exp}</div>
+          <div className="flex items-center gap-3 mb-4">
+            <div className="text-blue-500">{category.icon}</div>
+            <h3 className="font-bold text-white text-lg">{category.title}</h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {category.skills.map((skill) => (
+              <span
+                key={skill}
+                className="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-300 text-xs font-medium border border-zinc-800"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
         </motion.div>
       ))}
     </div>
@@ -270,8 +314,8 @@ export default function Portfolio() {
           <div className="text-3xl font-black italic tracking-tighter cursor-pointer text-white">DB.</div>
           <div className="flex gap-8 items-center">
             <a href="https://github.com/gdineshbabu" target="_blank" className="text-zinc-500 hover:text-white transition-colors cursor-pointer"><Github size={22}/></a>
-            <a href="https://www.linkedin.com/in/dinesh-babu-g-98bbb0257/" target="_blank" className="text-zinc-500 hover:text-white transition-colors cursor-pointer"><Linkedin size={22}/></a>
-            <a href="mailto:gdineshbabu607@gmail.com" className="bg-white text-black px-6 py-2.5 rounded-full text-sm font-black hover:bg-blue-500 hover:text-white transition-all cursor-pointer">START A PROJECT</a>
+            <a href="https://www.linkedin.com/in/dinesh-babu-g" target="_blank" className="text-zinc-500 hover:text-white transition-colors cursor-pointer"><Linkedin size={22}/></a>
+            <a href="mailto:gdineshbabu01@gmail.com" className="bg-white text-black px-6 py-2.5 rounded-full text-sm font-black hover:bg-blue-500 hover:text-white transition-all cursor-pointer">START A PROJECT</a>
           </div>
         </nav>
 
